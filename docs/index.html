@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinistros de Trânsito — Dashboard Power BI</title>
+<meta name="description" content="Painel analítico de sinistros em rodovias federais brasileiras (Datatran 2024–2025), construído em Power BI.">
+<style>
+  :root{
+    --bg:#f7f8fa; --surface:#ffffff; --ink:#15181d; --muted:#5b6472;
+    --line:#e3e6eb; --accent:#1f4fd8; --accent-soft:#eaf0ff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0e1116; --surface:#161b22; --ink:#e8ecf2; --muted:#9aa5b4;
+      --line:#262c36; --accent:#7aa2ff; --accent-soft:#18213a;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px 80px}
+  header{padding:64px 0 32px; border-bottom:1px solid var(--line); margin-bottom:40px}
+  h1{font-size:clamp(1.6rem,4.5vw,2.4rem); line-height:1.2; margin:0 0 12px; letter-spacing:-.02em}
+  .sub{color:var(--muted); font-size:1.05rem; max-width:62ch; margin:0 0 24px}
+  .actions{display:flex; flex-wrap:wrap; gap:10px}
+  .btn{
+    display:inline-block; padding:9px 16px; border-radius:8px; text-decoration:none;
+    font-size:.92rem; font-weight:600; border:1px solid var(--line); color:var(--ink);
+    background:var(--surface);
+  }
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  section{margin:0 0 56px}
+  h2{font-size:1.25rem; margin:0 0 6px; letter-spacing:-.01em}
+  .note{color:var(--muted); font-size:.95rem; margin:0 0 20px; max-width:70ch}
+  figure{margin:0 0 12px}
+  figure img{
+    width:100%; height:auto; display:block; border:1px solid var(--line);
+    border-radius:10px; background:var(--surface);
+  }
+  figcaption{color:var(--muted); font-size:.87rem; padding:10px 2px 0}
+  .grid{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .cards{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:8px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px}
+  .card b{display:block; font-size:1.55rem; color:var(--accent); letter-spacing:-.02em; line-height:1.1}
+  .card span{display:block; color:var(--muted); font-size:.9rem; margin-top:8px}
+  footer{border-top:1px solid var(--line); padding-top:24px; color:var(--muted); font-size:.88rem}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Sinistros de trânsito em rodovias federais</h1>
+  <p class="sub">
+    Painel em Power BI sobre a base aberta Datatran (2024–2025). A pergunta que organiza o
+    relatório: onde há mais acidente não é onde se morre mais.
+  </p>
+  <div class="actions">
+    <a class="btn primary" href="../PBI_Sinistros.pbix">Baixar o .pbix</a>
+    <a class="btn" href="https://github.com/danilogep/dashboard-sinistros-transito-powerbi">Repositório</a>
+  </div>
+</header>
+
+<section>
+  <h2>Em números</h2>
+  <p class="note">Recorte de 01/01/2025 a 31/10/2025: 59.459 sinistros e 4.970 mortes.</p>
+  <div class="cards">
+    <div class="card"><b>2,4×</b><span>Letalidade entre 0h e 5h (14,4%) contra pleno dia (5,9%)</span></div>
+    <div class="card"><b>2,3×</b><span>Letalidade em pista simples (11,9%) contra pista dupla (5,2%)</span></div>
+    <div class="card"><b>38,2%</b><span>Letalidade de sinistros por transitar na contramão</span></div>
+    <div class="card"><b>30,5%</b><span>Das mortes vêm de colisão frontal, que é 6,5% dos sinistros</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>1 · Painel Geral</h2>
+  <p class="note">
+    KPIs do período com variação sobre o mesmo intervalo do ano anterior, distribuição
+    geográfica, sazonalidade por dia da semana e por mês, e os cinco principais tipos e causas.
+  </p>
+  <figure>
+    <img src="img/dashboard_geral.png" alt="Painel geral com KPIs de sinistros, mortes, feridos e taxa de letalidade, mapa do Brasil, séries por dia da semana e por mês, e Top 5 causas e tipos.">
+    <figcaption>Todos os KPIs trazem a variação percentual contra 2024, calculada com SAMEPERIODLASTYEAR.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>2 · Análise Geográfica</h2>
+  <p class="note">
+    Características do ambiente da via: traçado, tipo de pista, pavimento, condição
+    meteorológica, e o ranking de rodovias e municípios por concentração de ocorrências.
+  </p>
+  <figure>
+    <img src="img/dashboard_geografia.png" alt="Página de geografia com treemap de traçado da via, rosca de tipo de pista, pizza de zona rural contra perímetro urbano, condições meteorológicas e tabelas de ranking por BR e por município.">
+    <figcaption>Pista simples e dupla têm volumes próximos — 48% contra 42% — e letalidades que diferem por um fator de 2,3.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>3 · Filtros em ação</h2>
+  <p class="note">Os segmentadores propagam para todos os visuais das duas páginas ao mesmo tempo.</p>
+  <div class="grid">
+    <figure>
+      <img src="img/filtro_uf_geral.png" alt="Painel geral filtrado para a Paraíba, com todos os KPIs e visuais recalculados.">
+      <figcaption>Recorte por UF.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/filtro_101_geo.png" alt="Página de geografia filtrada para a BR-101.">
+      <figcaption>Recorte por rodovia.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer>
+  Fonte: <a href="https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf">Datatran — dados abertos de sinistros em rodovias federais</a>.
+  Construído em Power BI Desktop com Power Query e DAX.
+</footer>
+
+</div>
+</body>
+</html>

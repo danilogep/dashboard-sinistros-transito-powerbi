@@ -1,59 +1,150 @@
-# 📊 Dashboard de Análise de Sinistros - PRF (Versão 2.0)
+# Dashboard de Sinistros de Trânsito — Power BI
 
-## 🚨 IMPORTANTE: ACESSO AO RELATÓRIO INTERATIVO
+Painel analítico sobre sinistros em rodovias federais brasileiras (2024–2025) que responde a uma pergunta que o volume bruto esconde: **onde há mais acidente não é onde se morre mais.**
 
-Devido às restrições de segurança da conta de trabalho utilizada para a publicação e ao escopo do licenciamento (Conta Gratuita), não foi possível gerar um link público e interativo para o relatório.
+[**▶ Ver o relatório página a página**](https://danilogep.github.io/dashboard-sinistros-transito-powerbi/) · [**⬇ Baixar o arquivo-fonte (.pbix)**](PBI_Sinistros.pbix)
 
-**Para a análise completa e interação, o arquivo fonte (.pbix) está disponível para download neste repositório.**
-
-O leitor/recrutador pode baixar o arquivo e publicá-lo em seu ambiente Power BI (Service) para testar a interatividade, modelagem e as medidas DAX.
+![Painel Geral: KPIs de sinistros, mortes, feridos e taxa de letalidade, distribuição geográfica, sazonalidade e Top 5 causas.](img/dashboard_geral.png)
 
 ---
 
-## 🎯 Objetivo do Projeto
-Este projeto consiste em um dashboard interativo desenvolvido em Power BI para a análise de dados de sinistros de trânsito registrados pela Polícia Rodoviária Federal. O objetivo principal é fornecer uma ferramenta visual para identificar padrões, principais causas, e as localidades mais críticas, permitindo uma exploração dinâmica e intuitiva dos dados.
+## O que os dados mostram
+
+Recorte: 59.459 sinistros e 4.970 mortes entre 01/01/2025 e 31/10/2025, comparados ao mesmo período de 2024.
+
+| # | Achado | Número |
+|---|---|---|
+| 1 | **A madrugada concentra o risco, não o volume.** Entre 0h e 5h ocorrem 12,2% dos sinistros, mas 20,9% das mortes. A letalidade nessa faixa é de 14,4%, contra 5,9% em pleno dia. | **2,4× mais letal** |
+| 2 | **Pista simples mata o dobro.** 11,9% de letalidade em pista simples contra 5,2% em pista dupla — com volumes de sinistro quase idênticos (28,6 mil × 25,1 mil). | **2,3× mais letal** |
+| 3 | **Transitar na contramão é a causa mais mortal do conjunto.** Responde por 3,4% dos sinistros e por 15,6% das mortes (773 de 4.970), com letalidade de 38,2%. | **38,2% de letalidade** |
+| 4 | **Colisão frontal é 6,5% dos sinistros e 30,5% das mortes.** São 1.516 mortes em 3.892 ocorrências — o tipo de acidente que mais pesa no total de óbitos. | **38,9% de letalidade** |
+| 5 | **Volume e risco apontam para rodovias diferentes.** BR‑101 e BR‑116 somam 33% dos sinistros, mas têm letalidade abaixo da média (5,9% e 6,4%). A BR‑222 e a BR‑135, com menos de 500 ocorrências cada, chegam a 21,4% e 19,8%. | **3× a letalidade média** |
+| 6 | **Fora do perímetro urbano, a letalidade dobra:** 10,9% em zona rural contra 5,0% em área urbana. O fim de semana segue o mesmo padrão: 31,5% dos sinistros e 37,8% das mortes. | **2,2× mais letal** |
+
+A leitura que atravessa os seis achados é a mesma: **os fatores que elevam a letalidade (madrugada, pista simples, zona rural, colisão frontal) são de baixa frequência e alta gravidade.** Um painel que ordenasse apenas por contagem de ocorrências colocaria a BR‑101 no topo e deixaria a BR‑222 invisível — por isso a taxa de letalidade é medida de primeira classe no modelo, e não um cálculo derivado na visualização.
 
 ---
 
-## 🖼️ Prévia do Dashboard e Demonstração de Interatividade
+## Análise geográfica
 
-As imagens a seguir demonstram o design final e a funcionalidade dos filtros dinâmicos:
+![Página Geografia: traçado da via, tipo de pista, tipo de pavimento, condições meteorológicas e ranking de BRs e municípios.](img/dashboard_geografia.png)
 
-### 1. Painel Geral (Visão Padrão)
-![Visão geral dos KPIs, acidentes por mês e fatalidades.](/img/dashboard_geral.png)
-
-### 2. Análise Geográfica (Visão Padrão)
-![Página de análise detalhada dos fatores geográficos, incluindo tipo de pista e ranking de rodovias.](/img/dashboard_geografia.png)
-
-### 3. Demonstração de Filtro (UF)
-![Demonstração do painel Geral com filtro ativo para a UF Paraíba (PB), mostrando como todos os KPIs e visuais reagem à seleção do estado.](/img/filtro_uf_geral.png)
-
-### 4. Demonstração de Filtro (BR)
-![Demonstração da página Geografia com filtro ativo para a rodovia BR-101, mostrando a funcionalidade da segmentação por BRs na análise geográfica.](/img/filtro_101_geo.png)
+A página isola as características do ambiente da via. É nela que aparece o contraste entre pista simples e dupla, o peso do traçado (declive em curva chega a 15,5% de letalidade) e o ranking de rodovias por concentração de ocorrências.
 
 ---
 
-## 🛠️ Ferramentas Utilizadas
-* **Power BI Desktop:** Para criação, modelagem e desenvolvimento do relatório.
-* **Power Query:** Para extração, tratamento e limpeza dos dados (ETL).
-* **DAX (Data Analysis Expressions):** Para a criação de medidas personalizadas como "Total de Sinistros" e "Taxa de Letalidade".
+## Interatividade
+
+Os filtros propagam para todos os visuais das duas páginas simultaneamente.
+
+| Filtro por UF | Filtro por rodovia |
+|---|---|
+| ![Painel Geral com filtro ativo para a Paraíba: todos os KPIs e visuais recalculam para o estado selecionado.](img/filtro_uf_geral.png) | ![Página Geografia com filtro ativo para a BR-101, demonstrando a segmentação por rodovia.](img/filtro_101_geo.png) |
 
 ---
 
-## ✨ Funcionalidades do Relatório (Versão Final)
+## Modelagem
 
-O dashboard está estruturado em duas páginas principais para fornecer uma análise objetiva e fluida:
+Esquema em estrela, com a tabela de medidas isolada:
 
-* **Página Geral:** Contém os KPIs principais (Total de Sinistros, Mortos, Feridos, Taxa de Letalidade) e a análise temporal dos acidentes.
-* **Análise Geográfica Avançada:** Nova página dedicada exclusivamente a fatores do ambiente onde os sinistros ocorreram.
-* **Modelagem de Dados Aprimorada:** Uso de Grupos e Mapeamento para renomear e padronizar categorias de dados (ex: 'Sim/Não' em 'Urbano/Rural') para melhor legibilidade no dashboard.
-* **Análise de Ranking:** Tabela de classificação com formatação condicional (Data Bars) para identificar visualmente as rodovias federais mais críticas (Top BRs).
-* **Navegação entre Páginas:** Botões que permitem uma navegação fluida entre o painel geral e a tela de análise geográfica.
-* **Filtros Dinâmicos:** Segmentadores de dados que permitem ao usuário filtrar as informações por UF, tipo de acidente e dia da semana.
+```
+          dCalendario  ── dimensão de data (marcada como tabela de datas)
+               │ 1
+               │
+               │ *
+         datatran2025  ── fato: 1 linha por sinistro, 2024 e 2025 consolidados
+                          UF · município · br · km · causa · tipo
+                          fase_dia · tipo_pista · traçado_via · uso_solo
+                          mortos · feridos · veículos · latitude/longitude
+
+             _Medidas  ── tabela sem colunas, só medidas DAX
+```
+
+> O nome `datatran2025` vem do primeiro arquivo carregado; a tabela recebe os dois anos
+> por *append* no Power Query, o que é o que torna possível a comparação ano a ano.
+
+Decisões relevantes:
+
+* **`dCalendario` como dimensão de data dedicada**, marcada como tabela de datas, para habilitar as funções de inteligência temporal (`SAMEPERIODLASTYEAR`) usadas na comparação 2024 × 2025.
+* **Tabela `_Medidas` sem colunas**, agrupando todas as medidas em um único ponto — o modelo cresce sem poluir as tabelas de dados.
+* **Grupos e mapeamento no Power Query** para transformar códigos pouco legíveis em rótulos de negócio (ex.: `uso_solo` "Sim/Não" → "Perímetro Urbano/Zona Rural").
+* **Tratamento no Power Query**: arquivos CSV em `latin-1` com separador `;` e decimal por vírgula, normalizados na carga.
 
 ---
 
-## 📁 Estrutura do Repositório
-* `/datatran2025.csv`: O conjunto de dados bruto utilizado no projeto.
-* `/PBI_Sinistros.pbix`: **Arquivo Fonte Completo do Power BI.**
-* `/*.img`: Arquivos de prévia do dashboard.
+## Medidas DAX
+
+As onze medidas do modelo, na tabela `_Medidas`:
+
+```dax
+-- ── Base ────────────────────────────────────────────────────────────
+Total Acidentes      = COUNTROWS ( datatran2025 )
+Total Mortos         = SUM ( datatran2025[mortos] )
+Total Feridos        = SUM ( datatran2025[feridos] )
+Acidentes com Mortes = CALCULATE ( [Total Acidentes], datatran2025[mortos] > 0 )
+
+-- ── Indicador central do painel ─────────────────────────────────────
+Indice Letalidade    = DIVIDE ( [Total Mortos], [Total Acidentes] )
+
+-- ── Inteligência temporal (exige dCalendario marcada como tabela de datas)
+Acidentes LY =
+    CALCULATE ( [Total Acidentes], SAMEPERIODLASTYEAR ( dCalendario[Date] ) )
+
+-- ── Variação sobre o mesmo período do ano anterior ───────────────────
+Var % Acidentes =
+    DIVIDE ( [Total Acidentes] - [Acidentes LY], [Acidentes LY] )
+
+Var % Mortos =
+VAR _LY = CALCULATE ( [Total Mortos], SAMEPERIODLASTYEAR ( dCalendario[Date] ) )
+RETURN DIVIDE ( [Total Mortos] - _LY, _LY )
+
+Var % Feridos =
+VAR _LY = CALCULATE ( [Total Feridos], SAMEPERIODLASTYEAR ( dCalendario[Date] ) )
+RETURN DIVIDE ( [Total Feridos] - _LY, _LY )
+
+Var % Acid. Mortes =
+VAR _LY = CALCULATE ( [Acidentes com Mortes], SAMEPERIODLASTYEAR ( dCalendario[Date] ) )
+RETURN DIVIDE ( [Acidentes com Mortes] - _LY, _LY )
+
+Var % Letalidade =
+VAR _LY = CALCULATE ( [Indice Letalidade], SAMEPERIODLASTYEAR ( dCalendario[Date] ) )
+RETURN DIVIDE ( [Indice Letalidade] - _LY, _LY )
+```
+
+`DIVIDE` em vez de `/` em todas as razões: evita erro de divisão por zero quando um filtro isola um recorte sem ocorrências — situação comum ao combinar UF + rodovia + município.
+
+---
+
+## Como abrir
+
+1. Instale o [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (gratuito).
+2. Baixe [`PBI_Sinistros.pbix`](PBI_Sinistros.pbix) e abra.
+3. Os CSVs de origem estão no repositório; se o caminho da fonte não resolver, aponte-o em **Transformar dados → Configurações da fonte de dados**.
+
+Sem Power BI instalado, a [versão navegável](https://danilogep.github.io/dashboard-sinistros-transito-powerbi/) percorre as mesmas telas.
+
+---
+
+## Dados
+
+Datatran — base pública de sinistros em rodovias federais, publicada em [dados.prf.gov.br](https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf).
+
+| Arquivo | Período | Registros |
+|---|---|---|
+| `datatran2024.csv` | jan–dez/2024 | 73.156 |
+| `datatran2025_atualizada.csv` | jan–out/2025 | 59.459 |
+
+## Estrutura
+
+```
+PBI_Sinistros.pbix          relatório completo (modelo + medidas + visuais)
+datatran2024.csv            base 2024
+datatran2025_atualizada.csv base 2025
+layout_background_prf.pptx  plano de fundo do relatório
+docs/index.html             versão navegável publicada no GitHub Pages
+img/                        capturas de tela
+```
+
+## Stack
+
+Power BI Desktop · Power Query (M) · DAX
