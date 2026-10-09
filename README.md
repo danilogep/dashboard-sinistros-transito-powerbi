@@ -148,3 +148,7 @@ img/                        capturas de tela
 ## Stack
 
 Power BI Desktop · Power Query (M) · DAX
+
+---
+
+<sub>Parte do meu portfólio — mais projetos em **[github.com/danilogep](https://github.com/danilogep)** · [LinkedIn](https://linkedin.com/in/danilogep)</sub>
