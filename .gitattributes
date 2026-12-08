@@ -1,0 +1,4 @@
+# Preserve original CSV bytes: source manifests record SHA-256.
+*.csv -text
+*.json text eol=lf
+*.py text eol=lf
