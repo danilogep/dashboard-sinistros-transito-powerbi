@@ -1,4 +1,29 @@
-# Dashboard de Sinistros de Trânsito — Power BI
+# Atlas Viário — Power BI e análise reproduzível
+
+[Explorar a análise interativa](https://danilogep.github.io/dashboard-sinistros-transito-powerbi/) · [Baixar o Power BI original](PBI_Sinistros.pbix)
+
+![Explorador real com filtros, comparação e rastreabilidade](img/atlas-analise.jpg)
+
+O projeto evoluiu de um relatório visual para uma análise que também permite conferir a origem dos indicadores. A camada web possui filtros por ano, UF e meses, comparação com o mesmo período anterior, ranking com mínimo de ocorrências, dados tabulares do gráfico e exportação CSV. Não exige Power BI para experimentar os filtros.
+
+O pipeline Python valida identificadores, duplicatas, datas, UFs e contagens; reconcilia as agregações e identifica cada arquivo por SHA-256. Das 132.615 linhas recebidas, 132.614 foram aceitas e uma foi colocada em quarentena por identificador inválido. Registros sem BR continuam nos totais por estado. Nove testes Python e três JavaScript aprovados em dezembro de 2026.
+
+```powershell
+python -m pip install pytest
+python -m pytest -q
+node --test tests/analytics.test.mjs
+python scripts/build_dataset.py
+python -m http.server 4174 --directory docs
+```
+
+Abra `http://localhost:4174`. O CI verifica testes e reprodução exata do manifesto. Não há dependências de execução no navegador, backend, credenciais ou coleta de dados do visitante.
+
+**Limites:** snapshot histórico de 2024 e janeiro–outubro de 2025, sem atualização automática. Mortes por 100 sinistros é uma razão de gravidade, não risco por veículo-quilômetro ou evidência causal. O PBIX original foi preservado e não consome a quarentena desta camada web; a exclusão de uma linha de 2024 pode gerar diferenças entre as duas camadas. Sem vínculo com a PRF.
+
+## Relatório Power BI original
+
+As telas e os achados abaixo documentam a versão original do modelo; a evolução não reprocessa o PBIX.
+
 
 Painel analítico sobre sinistros em rodovias federais brasileiras (2024–2025) que responde a uma pergunta que o volume bruto esconde: **onde há mais acidente não é onde se morre mais.**
 
